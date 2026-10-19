@@ -1835,8 +1835,9 @@ footer{ background:#052013; color:#fff; padding:36px 0 20px; }
       var areaChapa = 1.2*1.8;
       var chapas    = ceil(area/areaChapa*1.10);
 
-      // TABICA: calculada pelo perímetro, barras de 3 m
-      var perfisT   = ceil(perimetro/3*1.10);
+      // TABICA: perímetro ÷ 3 m por barra, arredondado pra cima (sem % extra)
+      // Ex.: 5 × 3 m → perímetro 16 m → 16 ÷ 3 = 5,33 → 6 barras
+      var perfisT   = ceil(perimetro/3);
 
       // CANALETA F530: passada só em um dos lados do forro (um sentido),
       // a cada 60 cm, no comprimento do ambiente. Barras de 3 m.
