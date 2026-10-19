@@ -1834,19 +1834,23 @@ footer{ background:#052013; color:#fff; padding:36px 0 20px; }
       var perimetro = 2*(comp+larg);
       var areaChapa = 1.2*1.8;
       var chapas    = ceil(area/areaChapa*1.10);
-      var perfisU   = ceil(perimetro/3*1.10);
+
+      // TABICA: calculada pelo perímetro, barras de 3 m
+      var perfisT   = ceil(perimetro/3*1.10);
+
+      // CANALETA F530: passada só em um dos lados do forro (um sentido),
+      // a cada 60 cm, no comprimento do ambiente. Barras de 3 m.
       var linhas    = ceil(larg/0.60)+1;
-      var colunas   = ceil(comp/1.20)+1;
-      var mT        = (linhas*comp)+(colunas*larg);
-      var perfisT   = ceil(mT/3*1.10);
+      var mF530     = linhas*comp;
+      var perfisU   = ceil(mF530/3*1.10);
+
       // 3 tirantes e 3 reguladores por barra de canaleta F530
       var tirantes    = perfisU * 3;
       var reguladores = perfisU * 3;
       var tamTirante  = baixar+10; // sem sobra — medida real
       var buchas      = ceil(perimetro/0.60*1.10);
       var parafGN25   = ceil(chapas*10*1.10);
-      var numMont     = linhas+colunas;
-      var parafMetal13= ceil(numMont*4*1.10);
+      var parafMetal13= ceil(linhas*4*1.10);
       var juntasH     = ceil(larg/1.80)*comp;
       var juntasV     = ceil(comp/1.20)*larg;
       var metrosFita  = (juntasH+juntasV)*1.05;
