@@ -972,6 +972,23 @@ footer{ background:#052013; color:#fff; padding:36px 0 20px; }
 .hero-google-stars{ color:#FBBC05; font-size:14px; letter-spacing:1px; }
 .hero-google-num{ color:#fff; font-weight:800; font-size:15px; }
 .hero-google-label{ color:rgba(255,255,255,.7); font-size:11px; font-weight:500; }
+/* =========================================================
+   BOTÃO DA LOJA VIRTUAL
+   ========================================================= */
+.menu .menu-loja{
+  background:var(--verde); color:#fff !important;
+  padding:9px 16px; border-radius:999px;
+  transition:.2s;
+}
+.menu .menu-loja:hover{ background:var(--verde-esc); color:#fff !important; transform:translateY(-1px); }
+.btn-loja{
+  background:#fff; color:var(--verde-esc); gap:8px;
+}
+.btn-loja:hover{ background:var(--pedra); transform:translateY(-1px); }
+.btn-loja svg{ width:18px; height:18px; flex-shrink:0; }
+/* Botões da página inicial: todos com fundo branco */
+.hero-actions .btn{ background:#fff; color:var(--verde-esc); border-color:#fff; }
+.hero-actions .btn:hover{ background:var(--pedra); color:var(--verde-esc); border-color:var(--pedra); transform:translateY(-1px); }
 </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1025,6 +1042,7 @@ footer{ background:#052013; color:#fff; padding:36px 0 20px; }
       <a href="#antes-depois">Antes e Depois</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="#contato">Contato</a>
+      <a class="menu-loja" href="https://gessonatureza.lojavirtualnuvem.com.br" target="_blank" rel="noopener">Loja de Ferramentas</a>
       <a class="menu-orcamento" href="https://wa.me/5511998483800?text=Olá%20Gesso%20Natureza!%20Quero%20um%20orçamento." target="_blank">Orçamento</a>
     </nav>
   </div>
@@ -1039,7 +1057,8 @@ footer{ background:#052013; color:#fff; padding:36px 0 20px; }
       <p class="hero-desc">Chapas, gesso, ferramentas e tudo para drywall — estoque pronto em Arujá. Compre direto na loja ou peça entrega pelo WhatsApp.</p>
       <div class="hero-actions">
         <a class="btn btn-outline-light" href="https://wa.me/5511998483800?text=Olá%20Gesso%20Natureza!%20Quero%20um%20orçamento." target="_blank" style="display:inline-flex;align-items:center;gap:8px;"><svg viewBox="0 0 32 32" fill="currentColor" style="width:18px;height:18px;flex-shrink:0"><path d="M16.004 3C9.376 3 4 8.373 4 15c0 2.34.678 4.523 1.85 6.36L4 29l7.84-1.812A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.627 28 15S22.63 3 16.004 3Zm0 21.818a9.77 9.77 0 0 1-4.983-1.366l-.357-.212-4.652 1.075 1.11-4.53-.234-.372A9.77 9.77 0 0 1 5.2 15c0-5.966 4.847-10.818 10.804-10.818S26.808 9.034 26.808 15 21.961 24.818 16.004 24.818Zm5.94-8.146c-.325-.163-1.926-.951-2.225-1.06-.298-.109-.515-.163-.732.163-.216.326-.84 1.06-1.03 1.278-.19.217-.379.244-.703.081-.325-.163-1.372-.505-2.614-1.612-.966-.86-1.618-1.921-1.808-2.246-.19-.326-.02-.502.143-.664.146-.146.325-.38.488-.57.163-.19.217-.326.325-.543.108-.217.054-.407-.027-.57-.081-.163-.732-1.766-1.003-2.418-.264-.634-.532-.548-.732-.558l-.623-.011c-.217 0-.57.081-.868.407-.298.326-1.138 1.113-1.138 2.716s1.165 3.15 1.327 3.368c.163.217 2.293 3.5 5.556 4.907.776.334 1.382.534 1.854.684.779.248 1.489.213 2.05.129.626-.093 1.926-.787 2.198-1.548.271-.76.271-1.412.19-1.548-.081-.135-.298-.217-.623-.38Z"/></svg> Falar no WhatsApp</a>
-        <a class="btn btn-outline-light" href="#contato">Solicitar orçamento</a>
+        <a class="btn btn-outline-light" href="#contato" style="display:inline-flex;align-items:center;gap:8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;flex-shrink:0"><rect x="5" y="2" width="14" height="20" rx="2"/><rect x="8" y="5" width="8" height="4" rx="1"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg> Solicitar orçamento</a>
+        <a class="btn btn-loja" href="https://gessonatureza.lojavirtualnuvem.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 11.2a1.6 1.6 0 0 0 1.6 1.2h8.2a1.6 1.6 0 0 0 1.6-1.2L21 7H6"/></svg> Loja de Ferramentas</a>
       </div>
       <div class="hero-badges">
         <div class="hero-badge">
