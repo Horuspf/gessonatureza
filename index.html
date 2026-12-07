@@ -1667,14 +1667,9 @@ footer{ background:#052013; color:#fff; padding:36px 0 20px; }
   /* ANTES E DEPOIS — várias obras.
      Para adicionar mais: envie as fotos em assets/ e acrescente uma linha abaixo.
      Obras cujas fotos não existirem são ignoradas automaticamente. */
-  const obras = [
-    { antes:"assets/antes.jpg",   depois:"assets/depois.jpg",   titulo:"" },
-    { antes:"assets/antes-2.jpg", depois:"assets/depois-2.jpg", titulo:"" },
-    { antes:"assets/antes-3.jpg", depois:"assets/depois-3.jpg", titulo:"" },
-    { antes:"assets/antes-4.jpg", depois:"assets/depois-4.jpg", titulo:"" },
-    { antes:"assets/antes-5.jpg", depois:"assets/depois-5.jpg", titulo:"" },
-    { antes:"assets/antes-6.jpg", depois:"assets/depois-6.jpg", titulo:"" }
-  ];
+  const obras = [{ antes:"assets/antes.jpg", depois:"assets/depois.jpg", titulo:"" }];
+  /* As demais obras são encontradas sozinhas: assets/antes-2, depois-2, antes-3, depois-3...
+     (aceita .jpg, .jpeg, .png ou .webp, até a obra 8). */
   (function(){
     const range = document.getElementById("comparisonRange");
     const beforeImg = document.getElementById("baBefore");
@@ -1718,11 +1713,23 @@ footer{ background:#052013; color:#fff; padding:36px 0 20px; }
     prev.addEventListener("click", () => show(cur - 1));
     next.addEventListener("click", () => show(cur + 1));
     update();
-    Promise.all(obras.map(o => Promise.all([loads(o.antes), loads(o.depois)]).then(r => r[0] && r[1]))).then(r => {
-      ok = obras.filter((o,i) => r[i]);
-      if (!ok.length) ok = [obras[0]];
+    const EXTS = ["jpg","jpeg","png","webp","JPG","JPEG","PNG","WEBP"];
+    async function achar(base){
+      for (const e of EXTS){ const src = base + "." + e; if (await loads(src)) return src; }
+      return null;
+    }
+    (async function(){
+      const lista = [];
+      const a1 = await achar("assets/antes"), d1 = await achar("assets/depois");
+      lista.push({ antes: a1 || "assets/antes.jpg", depois: d1 || "assets/depois.jpg", titulo: "" });
+      let falhas = 0;
+      for (let n = 2; n <= 8 && falhas < 2; n++){
+        const a = await achar("assets/antes-" + n), d = await achar("assets/depois-" + n);
+        if (a && d){ lista.push({ antes: a, depois: d, titulo: "" }); falhas = 0; } else { falhas++; }
+      }
+      ok = lista;
       build();
-    });
+    })();
   })();
 
   /* FORMULÁRIO → WHATSAPP */
