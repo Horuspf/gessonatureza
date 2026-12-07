@@ -70,6 +70,8 @@ h1,h2,h3{ font-family:"Fraunces",serif; letter-spacing:-.01em; color:#1a1a1a; }
 .topbar-right{ display:flex; gap:16px; align-items:center; flex-shrink:0; }
 .topbar-sep{ color:rgba(255,255,255,.25); font-size:10px; }
 .topbar-item{ white-space:nowrap; }
+.topbar-ig{ display:none; }
+@media(max-width:600px){ .topbar-ig{ display:inline; } }
 .topbar a:hover{ color:#fff; }
 .topbar-wa{ display:inline-flex; align-items:center; gap:5px; font-weight:700; color:#DCEBDF; white-space:nowrap; }
 @media(max-width:700px){ .topbar-hide-md{ display:none; } }
@@ -983,6 +985,23 @@ footer{ background:#052013; color:#fff; padding:36px 0 20px; }
 /* Botões da página inicial: todos com fundo branco */
 .hero-actions .btn{ background:#fff; color:var(--verde-esc); border-color:#fff; }
 .hero-actions .btn:hover{ background:var(--pedra); color:var(--verde-esc); border-color:var(--pedra); transform:translateY(-1px); }
+
+/* =========================================================
+   ANTES E DEPOIS — galeria com várias obras
+   ========================================================= */
+.comparison .before{ z-index:2; clip-path:inset(0 50% 0 0); }
+.ba-label{ position:absolute; top:14px; z-index:3; background:rgba(0,0,0,.5); color:#fff; font-size:11px; font-weight:700; letter-spacing:.12em; padding:5px 10px; border-radius:999px; pointer-events:none; }
+.ba-l-antes{ left:14px; } .ba-l-depois{ right:14px; }
+.ba-arrow{ position:absolute; top:50%; transform:translateY(-50%); z-index:6; width:42px; height:42px; border-radius:50%; border:0; background:rgba(255,255,255,.92); color:var(--verde-esc); font-size:24px; line-height:1; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.25); }
+.ba-arrow:hover{ background:#fff; }
+.ba-prev{ left:12px; } .ba-next{ right:12px; }
+.ba-caption{ text-align:center; color:rgba(255,255,255,.85); font-size:14px; margin-top:14px; min-height:22px; }
+.ba-thumbs{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
+.ba-thumb{ width:84px; height:56px; border-radius:10px; overflow:hidden; border:2px solid transparent; padding:0; cursor:pointer; background:#0a3d14; opacity:.65; transition:.2s; }
+.ba-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+.ba-thumb.on{ border-color:#7BD494; opacity:1; }
+.ba-thumb:hover{ opacity:1; }
+@media(max-width:600px){ .ba-arrow{ width:36px; height:36px; font-size:20px; } .ba-thumb{ width:68px; height:46px; } .comparison{ aspect-ratio:4/3; } }
 </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1003,6 +1022,8 @@ footer{ background:#052013; color:#fff; padding:36px 0 20px; }
         </a>
         <span class="topbar-sep topbar-hide-md">|</span>
         <span class="topbar-item topbar-hide-md">✉ gessonatureza@hotmail.com</span>
+        <span class="topbar-sep topbar-ig">|</span>
+        <a href="https://www.instagram.com/gessonatureza/" target="_blank" class="topbar-item topbar-ig">Instagram</a>
         <span class="topbar-dup topbar-sep">|</span>
         <span class="topbar-dup topbar-item">📍 Arujá - SP</span>
         <span class="topbar-dup topbar-sep">|</span>
@@ -1014,8 +1035,11 @@ footer{ background:#052013; color:#fff; padding:36px 0 20px; }
         </a>
         <span class="topbar-dup topbar-sep topbar-hide-md">|</span>
         <span class="topbar-dup topbar-item topbar-hide-md">✉ gessonatureza@hotmail.com</span>
+        <span class="topbar-dup topbar-sep topbar-ig">|</span>
+        <a href="https://www.instagram.com/gessonatureza/" target="_blank" class="topbar-dup topbar-item topbar-ig">Instagram</a>
       </div>
     <div class="topbar-right">
+      <span class="topbar-sep">|</span>
       <a href="https://www.instagram.com/gessonatureza/" target="_blank">Instagram</a>
     </div>
   </div>
@@ -1440,13 +1464,18 @@ footer{ background:#052013; color:#fff; padding:36px 0 20px; }
       <p>Arraste para os lados e veja a transformação.</p>
     </div>
 
-    <div class="comparison" id="comparison">
-      <img class="after" src="assets/depois.jpg" alt="Depois da instalação de gesso e drywall">
-      <div class="before-container" id="beforeContainer">
-        <img src="assets/antes.jpg" alt="Antes da instalação de gesso e drywall">
+    <div class="ba-gallery" id="baGallery">
+      <div class="comparison" id="comparison">
+        <img class="after" id="baAfter" src="assets/depois.jpg" alt="Depois da instalação de gesso e drywall">
+        <img class="before" id="baBefore" src="assets/antes.jpg" alt="Antes da instalação de gesso e drywall">
+        <span class="ba-label ba-l-antes">ANTES</span><span class="ba-label ba-l-depois">DEPOIS</span>
+        <div class="comparison-line" id="comparisonLine"></div>
+        <input type="range" min="0" max="100" value="50" id="comparisonRange" aria-label="Comparar antes e depois">
+        <button type="button" class="ba-arrow ba-prev" id="baPrev" aria-label="Obra anterior">&#8249;</button>
+        <button type="button" class="ba-arrow ba-next" id="baNext" aria-label="Próxima obra">&#8250;</button>
       </div>
-      <div class="comparison-line" id="comparisonLine"></div>
-      <input type="range" min="0" max="100" value="50" id="comparisonRange" aria-label="Comparar antes e depois">
+      <div class="ba-caption" id="baCaption"></div>
+      <div class="ba-thumbs" id="baThumbs"></div>
     </div>
   </div>
 </section>
@@ -1635,17 +1664,66 @@ footer{ background:#052013; color:#fff; padding:36px 0 20px; }
   /* ANO */
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ANTES E DEPOIS */
-  const range = document.getElementById("comparisonRange");
-  const before = document.getElementById("beforeContainer");
-  const line = document.getElementById("comparisonLine");
-  function updateComparison(){
-    const value = range.value;
-    before.style.width = value + "%";
-    line.style.left = value + "%";
-  }
-  range.addEventListener("input", updateComparison);
-  updateComparison();
+  /* ANTES E DEPOIS — várias obras.
+     Para adicionar mais: envie as fotos em assets/ e acrescente uma linha abaixo.
+     Obras cujas fotos não existirem são ignoradas automaticamente. */
+  const obras = [
+    { antes:"assets/antes.jpg",   depois:"assets/depois.jpg",   titulo:"" },
+    { antes:"assets/antes-2.jpg", depois:"assets/depois-2.jpg", titulo:"" },
+    { antes:"assets/antes-3.jpg", depois:"assets/depois-3.jpg", titulo:"" },
+    { antes:"assets/antes-4.jpg", depois:"assets/depois-4.jpg", titulo:"" },
+    { antes:"assets/antes-5.jpg", depois:"assets/depois-5.jpg", titulo:"" },
+    { antes:"assets/antes-6.jpg", depois:"assets/depois-6.jpg", titulo:"" }
+  ];
+  (function(){
+    const range = document.getElementById("comparisonRange");
+    const beforeImg = document.getElementById("baBefore");
+    const afterImg  = document.getElementById("baAfter");
+    const line = document.getElementById("comparisonLine");
+    const thumbs = document.getElementById("baThumbs");
+    const caption = document.getElementById("baCaption");
+    const prev = document.getElementById("baPrev"), next = document.getElementById("baNext");
+    let ok = [], cur = 0;
+
+    function update(){
+      const v = range.value;
+      beforeImg.style.clipPath = "inset(0 " + (100 - v) + "% 0 0)";
+      line.style.left = v + "%";
+    }
+    function show(i){
+      cur = (i + ok.length) % ok.length;
+      const o = ok[cur];
+      beforeImg.src = o.antes; afterImg.src = o.depois;
+      beforeImg.alt = "Antes — " + (o.titulo || "obra " + (cur+1));
+      afterImg.alt  = "Depois — " + (o.titulo || "obra " + (cur+1));
+      caption.textContent = o.titulo ? o.titulo + "  ·  " + (cur+1) + " de " + ok.length : (ok.length > 1 ? (cur+1) + " de " + ok.length : "");
+      range.value = 50; update();
+      thumbs.querySelectorAll(".ba-thumb").forEach((t,k) => t.classList.toggle("on", k === cur));
+    }
+    function build(){
+      if (ok.length < 2){ prev.style.display = next.style.display = "none"; thumbs.style.display = "none"; }
+      thumbs.innerHTML = "";
+      ok.forEach((o,k) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "ba-thumb"; b.setAttribute("aria-label","Ver obra " + (k+1));
+        b.innerHTML = '<img src="' + o.depois + '" alt="" loading="lazy">';
+        b.addEventListener("click", () => show(k));
+        thumbs.appendChild(b);
+      });
+      show(0);
+    }
+    function loads(src){ return new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; }); }
+
+    range.addEventListener("input", update);
+    prev.addEventListener("click", () => show(cur - 1));
+    next.addEventListener("click", () => show(cur + 1));
+    update();
+    Promise.all(obras.map(o => Promise.all([loads(o.antes), loads(o.depois)]).then(r => r[0] && r[1]))).then(r => {
+      ok = obras.filter((o,i) => r[i]);
+      if (!ok.length) ok = [obras[0]];
+      build();
+    });
+  })();
 
   /* FORMULÁRIO → WHATSAPP */
   document.getElementById("quoteForm").addEventListener("submit", function(event){
